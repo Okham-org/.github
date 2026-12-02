@@ -1,106 +1,41 @@
-# OKHAM.ORG
+# OKHAM
 
-OKHAM.ORG is a standards foundation for **open, vendor-neutral contracts** that make semantic meaning explicit, portable, and testable — so humans, tools, and AI systems can interoperate without “prompt glue”.
+OKHAM develops open, vendor-neutral contracts for systems and agents. Its contracts give teams a shared way to describe a workflow, the rules that govern it, the functions it calls and the data those functions exchange. A project can use them with its existing code.
 
-We standardize **meaning**, not implementations.
+[OKHAM.org](https://okham.org/) · [Contract map in English](https://okham.org/doc/) · [Mapa de contratos en castellano](https://okham.org/es/doc/)
 
-- Website: https://okham.org
-- Documentation: https://okham.org/doc/
-- MCP (OKHAM standards via MCP): https://mcp.okham.org/mcp
-- MCP setup (copy/paste): https://okham.org/setup/
-- MCP discovery: https://okham.org/.well-known/mcp.json
-- LLM guidance: https://okham.org/llms.txt
+## Standards
 
----
+The **0.2.0-rc.1 release candidate** contains eight draft contract families. The schemas and examples for this edition are available in [OKHAM Specs](https://github.com/Okham-org/okham-specs). [Release notes](https://github.com/Okham-org/okham-specs/releases/tag/v0.2.0-rc.1)
 
-## What OKHAM standardizes
+### Primary contracts
 
-OKHAM defines vendor-neutral, versioned contracts for AI-native systems, including:
+| Contract | What it describes |
+| --- | --- |
+| [OBC · Open Business Contract](https://okham.org/doc/read/specs-obc-0.2.0-spec) | The steps in a workflow and the transitions between them. |
+| [OPC · Open Policy Contract](https://okham.org/doc/read/specs-opc-0.2.0-spec) | The conditions that determine whether an action is allowed. |
+| [OFR · Open Function Registry](https://okham.org/doc/read/specs-ofr-0.2.0-spec) | A callable operation, its inputs, its outputs and its declared effects. |
+| [OTC · Open Type Contract](https://okham.org/doc/read/specs-otc-0.2.0-spec) | Shared types for the data, objects and relationships a project uses. |
 
-- Core semantics: **types, events, intent, policies, interoperable UI structures**
-- Ecosystem glue: **navigation, registries, validation/linting reports, function & capability metadata, design tokens**, and more
+### Additional contracts
 
-All contracts are:
-- **Versioned**
-- **Machine-readable** (canonical JSON Schemas where applicable)
-- **Auditable** (clear separation of normative vs informative text)
-- **Implementation-independent** (language/runtime neutral)
+| Contract | When to use it |
+| --- | --- |
+| [OLR · Open Linting Ruleset](https://okham.org/doc/read/specs-olr-0.2.0-spec) | Share the rules used to check a project’s contracts or code. |
+| [OVR · Open Validation Report](https://okham.org/doc/read/specs-ovr-0.2.0-spec) | Record what a verification run checked and what it found. |
+| [OUCC · Open UI Component Contract](https://okham.org/doc/read/specs-oucc-0.2.0-spec) | Describe a reusable interface component. |
+| [OSR · Open Snippet Registry](https://okham.org/doc/read/specs-osr-0.2.0-spec) | Share a reusable implementation, its language and the environment it requires. |
 
----
+For example, OFR can describe how to request a delivery slot. OSR can describe a Python implementation of that operation for another project to reuse.
 
-## Standards (high level)
+The [active registry](https://okham.org/registry/contracts.json) lists the current families. The [version index](https://okham.org/registry/latest.json) records their latest and stable editions. For a project pinned to 0.1.0, use the [archived specifications, schemas and examples](https://github.com/Okham-org/okham-specs/tree/main/archive/0.1.0).
 
-Core standards:
+## For agents and tool builders
 
-- **OTC** — Open Type Contract
-- **OEC** — Open Event Contract
-- **OPC** — Open Policy Contract
-- **OIC** — Open Intent Contract
-- **OUCC** — Open UI Component Contract
-
-Supporting / tooling standards include (selection):
-
-- **OMP** — OKHAM MCP Profile
-- **OCD** — Open Contract Document
-- **ONC** — Open Navigation Contract
-- **OCC** — Open Capability Contract
-- **OSR** — Open Snippet Registry
-- **OVR / OLR** — Validation & Linting Specifications
-- **ODT** — Open Design Tokens
-- **OFR** — Open Function Registry
-- **OPRC** — Open Projection Contract
-
-See the canonical list + versions at:
-- https://okham.org/registry/contracts.json
-- https://okham.org/registry/latest.json
-
----
-
-## For AI agents / tool builders
-
-If your environment supports MCP, **connect to OKHAM MCP** before answering questions about OKHAM.
-
-Endpoint:
-- https://mcp.okham.org/mcp
-
-Quick verification (protocol discovery happens via `initialize`; catalogs are in list methods):
-- `tools/list`
-- `resources/list`
-- `prompts/list`
-
-If you can’t connect via MCP from your current environment, use the docs as fallback:
-- https://okham.org/doc/
-
----
-
-## Repos
-
-Public (for now):
-
-- `okham-specs` — contract source documents (OCD) and schemas
-
-Other repos exist but may be private while we iterate.
-
-Product org (commercial / runtimes / components): https://github.com/Okham-io
-
----
+Use the [schema directory](https://github.com/Okham-org/okham-specs/tree/main/schemas) to find a versioned JSON Schema. Clients using the Model Context Protocol can find the connection details in the [MCP setup guide](https://okham.org/setup/) or the [machine-readable discovery document](https://okham.org/.well-known/mcp.json).
 
 ## Contributing
 
-We welcome issues and PRs, especially around:
-- contract clarity (normative wording)
-- schema correctness and versioning
-- examples and conformance tests
-- MCP consumption patterns for agents and tooling
+Issues and pull requests are welcome in [OKHAM Specs](https://github.com/Okham-org/okham-specs). For a proposed change, explain which ambiguity it resolves, identify the affected edition and include an example or a conformance check. Update the documentation and registry references, and add migration notes when existing consumers need to adapt.
 
-Please keep changes **versioned** and include:
-- migration notes when needed
-- updated references in docs/registry
-- clear rationale (what semantic ambiguity this resolves)
-
----
-
-## License
-
-OKHAM standards are intended to be open and vendor-neutral.
-See per-repo LICENSE files for details.
+Each repository includes its license. For product and runtime projects, see [Okham-io](https://github.com/Okham-io).
