@@ -6,7 +6,7 @@ OKHAM develops open, vendor-neutral contracts for systems and agents. Its contra
 
 ## Standards
 
-The **0.2.0-rc.1 release candidate** contains eight draft contract families. The schemas and examples for this edition are available in [OKHAM Specs](https://github.com/Okham-org/okham-specs). [Release notes](https://github.com/Okham-org/okham-specs/releases/tag/v0.2.0-rc.1)
+The **0.2.0-rc.2 release candidate** contains eight draft contract families. The schemas and examples for this edition are available in [OKHAM Specs](https://github.com/Okham-org/okham-specs). [Release notes](https://github.com/Okham-org/okham-specs/releases/tag/v0.2.0-rc.2)
 
 ### Primary contracts
 
